@@ -26,13 +26,13 @@
 
 ## ▶️ Видеообзор
 
-Подробный обзор основных функций: каждая настройка и живой пример (записан для версии 2.8; что появилось позже, описано ниже).
+Короткий обзор всех основных функций на примерах (версия 2.15).
 
 <div align="center">
 
-[![Видеообзор Klira на YouTube](https://img.youtube.com/vi/fN-TwbCvxA4/maxresdefault.jpg)](https://youtu.be/fN-TwbCvxA4)
+[![Видеообзор Klira на YouTube](docs/img/video-poster.png)](https://youtu.be/GvI0Tldi6tQ)
 
-[**▶ Смотреть на YouTube**](https://youtu.be/fN-TwbCvxA4)
+[**▶ Смотреть на YouTube**](https://youtu.be/GvI0Tldi6tQ)
 
 </div>
 
