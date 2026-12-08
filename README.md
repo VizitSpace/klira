@@ -10,7 +10,7 @@
 
 А ещё: умные шаблоны, офлайн-переводчик, текст с экрана (OCR) и быстрое окно с шаблонами, историей буфера и переводом. Всё лишнее выключено по умолчанию, включаете только то, что нужно.
 
-[![Скачать установщик](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C_%D0%B4%D0%BB%D1%8F_Windows-3B6CF6?style=for-the-badge)](https://github.com/VizitSpace/klira/raw/main/downloads/Klira_Setup_2.13.1.exe)
+[![Скачать установщик](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C_%D0%B4%D0%BB%D1%8F_Windows-3B6CF6?style=for-the-badge)](https://github.com/VizitSpace/klira/raw/main/downloads/Klira_Setup_2.14.0.exe)
 
 [![Версия](https://img.shields.io/github/v/release/VizitSpace/klira?label=%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F&color=3B6CF6)](https://github.com/VizitSpace/klira/releases/latest)
 ![Windows 10 и 11](https://img.shields.io/badge/Windows-10%20%C2%B7%2011-0078D4)
@@ -101,7 +101,7 @@
 - **История буфера.** Последние скопированные тексты: поиск, закрепление, вставка цифрами 1–9, шифрованное сохранение после перезагрузки. Пароли и номера карт не запоминаются. **по желанию** · *2.9*
 - **Офлайн-переводчик.** `Ctrl+Alt+T`: перевод выделенного на русский, украинский, английский и ещё около 55 языков прямо на вашем компьютере. **по желанию** · *2.10*
 - **Быстрое окно.** `Ctrl+Alt+Пробел`: шаблоны, история буфера, перевод и распознавание текста с экрана в одном списке рядом с курсором. **по желанию** · *2.11*
-- **Текст с экрана (OCR).** `Ctrl+Alt+O`: выделяете область экрана, Klira читает текст встроенным в Windows распознаванием и переводит. Картинка нигде не сохраняется. **по желанию** · *2.11*
+- **Текст с экрана (OCR).** `Ctrl+Alt+O`: выделяете область экрана, Klira читает текст встроенным в Windows распознаванием и переводит. Картинка нигде не сохраняется. **по желанию** · *2.11* QR-коды читаются тем же сочетанием клавиш.
 
 </details>
 
@@ -151,7 +151,7 @@
 
 **Вариант 1. Установщик (рекомендуется)**
 
-1. Скачайте [**Klira_Setup_2.13.1.exe**](https://github.com/VizitSpace/klira/raw/main/downloads/Klira_Setup_2.13.1.exe). Это один файл, больше ничего не нужно. Он подходит для 64-разрядной и 32-разрядной Windows и для компьютеров на ARM (Snapdragon, Surface): подходящую версию установщик выберет сам.
+1. Скачайте [**Klira_Setup_2.14.0.exe**](https://github.com/VizitSpace/klira/raw/main/downloads/Klira_Setup_2.14.0.exe). Это один файл, больше ничего не нужно. Он подходит для 64-разрядной и 32-разрядной Windows и для компьютеров на ARM (Snapdragon, Surface): подходящую версию установщик выберет сам.
 2. Запустите его, выберите язык (русский, українська или English), примите лицензионное соглашение и нажимайте «Далее». Права администратора не нужны. Выбранный язык станет языком окон и меню Klira (потом его можно сменить в настройках).
 3. Значок Klira появится в трее у часов (если не видно, нажмите стрелку `^` рядом с треем). Синяя галочка значит, что работает.
 
@@ -161,9 +161,9 @@
 
 | Ваш компьютер | Архив |
 |---|---|
-| Обычная 64-разрядная Windows (почти все современные ПК) | [Klira_2.13.1_x64.zip](https://github.com/VizitSpace/klira/raw/main/downloads/Klira_2.13.1_x64.zip) |
-| Старая 32-разрядная Windows | [Klira_2.13.1_x86.zip](https://github.com/VizitSpace/klira/raw/main/downloads/Klira_2.13.1_x86.zip) |
-| Windows на ARM (Snapdragon, Surface Pro X / Pro 9 5G и т. п.) | [Klira_2.13.1_arm64.zip](https://github.com/VizitSpace/klira/raw/main/downloads/Klira_2.13.1_arm64.zip) |
+| Обычная 64-разрядная Windows (почти все современные ПК) | [Klira_2.14.0_x64.zip](https://github.com/VizitSpace/klira/raw/main/downloads/Klira_2.14.0_x64.zip) |
+| Старая 32-разрядная Windows | [Klira_2.14.0_x86.zip](https://github.com/VizitSpace/klira/raw/main/downloads/Klira_2.14.0_x86.zip) |
+| Windows на ARM (Snapdragon, Surface Pro X / Pro 9 5G и т. п.) | [Klira_2.14.0_arm64.zip](https://github.com/VizitSpace/klira/raw/main/downloads/Klira_2.14.0_arm64.zip) |
 
 Узнать свой тип: «Параметры Windows → Система → О системе → Тип системы».
 
@@ -185,7 +185,9 @@
 | Сменить регистр выделенного | `Ctrl+Alt+Pause` | Строчные → ПРОПИСНЫЕ → Как в предложении |
 | Открыть историю буфера | `Ctrl+Alt+V` | Окно с последними скопированными текстами (если функция включена) |
 | Быстрое окно | `Ctrl+Alt+Пробел` | Шаблоны, история буфера, перевод и OCR в одном списке (включается на вкладке «Буфер обмена»). |
-| Текст с экрана | `Ctrl+Alt+O` | Выделить область экрана, распознать текст и перевести (включается на вкладке «Перевод»). |
+| Текст с экрана | `Ctrl+Alt+O` | Выделить область экрана, распознать текст или QR-код и перевести (включается на вкладке «Перевод»). |
+| Вставка без оформления | `Ctrl+Alt+Shift+V` | Вставить содержимое буфера обмена как простой текст. |
+| Перевод на месте | `Ctrl+Alt+Shift+T` | Перевести выделенное и сразу подставить перевод. |
 
 **Мышь:** левый клик по значку в трее включает и выключает Klira, правый открывает меню.
 
@@ -255,7 +257,7 @@ Klira сама проверит раз в сутки и покажет увед�
 Копии Klira на других сайтах могут быть подделкой, скачивайте только отсюда. Контрольные суммы лежат в файле [SHA256SUMS.txt](https://github.com/VizitSpace/klira/raw/main/downloads/SHA256SUMS.txt). Откройте PowerShell в папке с файлом и выполните:
 
 ```powershell
-Get-FileHash .\Klira_Setup_2.13.1.exe -Algorithm SHA256
+Get-FileHash .\Klira_Setup_2.14.0.exe -Algorithm SHA256
 ```
 
 Результат должен совпасть с суммой из файла.
@@ -264,6 +266,16 @@ Get-FileHash .\Klira_Setup_2.13.1.exe -Algorithm SHA256
 
 <details>
 <summary><b>Показать историю версий</b></summary>
+
+**2.14.0:** большое обновление.
+- **Обновление в один клик**: Klira проверяет контрольную сумму SHA-256 установщика и ставит новую версию тихо, только после вашего подтверждения; настройки, словарь и история буфера сохраняются. О новой версии сообщают уведомление и пункт в меню значка.
+- **Подсказки**: выбор варианта цифрами 1–3; настройка «после скольких букв»; «Следующее слово» (по желанию): после «добрый» предлагается «день», «вечер»; если случайно нажали пробел и стёрли его, слово продолжается; подсказки ещё для 14 языков работают в их раскладках; окно подсказки следует тёмной теме.
+- **Правописание**: «не» с глаголами («незнаю» → «не знаю»), слова через дефис («кто нибудь», «из за», «по русски»), запятая перед «чтобы», «если», «который», «а», буква «ё» по списку из 18 тысяч слов, одиночная буква в чужой раскладке переключается вместе со следующим словом («z dfc» → «я вас»).
+- **Буфер обмена**: картинки и скопированные файлы, метки для записей, вставка без оформления (`Ctrl+Alt+Shift+V`), вставка нескольких записей сразу, вставка в другом регистре или раскладке, перевод записи.
+- **Переводчик**: перевод на месте (`Ctrl+Alt+Shift+T`), маленькое окно у курсора (по желанию), недавние переводы, чтение вслух голосами Windows.
+- **Текст с экрана**: своя рамка выбора области, чтение QR-кодов, таблицы вставляются по ячейкам.
+- **Удобство**: меню значка на русском, украинском и английском, паузы на 15 минут, час и до завтра, пункт «Горячие клавиши»; украинская раскладка распознаётся надёжно; словари занимают в памяти в два с лишним раза меньше.
+- **Надёжность**: исправление печатается после ответа на нажатие клавиши, поэтому Klira не «задумывается» и не пропускает слова; горячие клавиши с Alt больше не открывают меню программы.
 
 **2.13.1:** подсказки в Chrome и других браузерах на Chromium: положение курсора определяется через UI Automation (только позиция, текст не читается), поэтому подсказка появляется у текста; если курсор не найден — там, где вы последний раз кликнули; добавлена защита от сбоев.
 
@@ -298,7 +310,7 @@ Get-FileHash .\Klira_Setup_2.13.1.exe -Algorithm SHA256
 
 **Klira** is a lightweight Windows tray app that fixes typos and wrong keyboard layout as you type, in Russian, Ukrainian and English. It works offline on your PC, with optional offline translation, smart templates, text recognition from the screen and a quick window (everything extra is off by default); typed text is never stored or sent anywhere. Once a day it asks GitHub for the latest version number (can be turned off).
 
-**Install:** download [Klira_Setup_2.13.1.exe](https://github.com/VizitSpace/klira/raw/main/downloads/Klira_Setup_2.13.1.exe), run it and follow the wizard (no admin rights needed). If Windows SmartScreen warns about an unknown publisher, click "More info" → "Run anyway": the app is not code-signed yet. Verify the file with the SHA-256 in `SHA256SUMS.txt`. Requires Windows 10 or 11, 64-bit. The settings interface is currently in Russian.
+**Install:** download [Klira_Setup_2.14.0.exe](https://github.com/VizitSpace/klira/raw/main/downloads/Klira_Setup_2.14.0.exe), run it and follow the wizard (no admin rights needed). If Windows SmartScreen warns about an unknown publisher, click "More info" → "Run anyway": the app is not code-signed yet. Verify the file with the SHA-256 in `SHA256SUMS.txt`. Requires Windows 10 or 11, 64-bit. The settings interface is currently in Russian.
 </details>
 
 <details>
@@ -306,7 +318,7 @@ Get-FileHash .\Klira_Setup_2.13.1.exe -Algorithm SHA256
 
 **Klira** — невелика програма для Windows у треї, яка виправляє помилки друку та неправильну розкладку під час набору: російська, українська та англійська. Працює офлайн на вашому комп'ютері; набраний текст ніде не зберігається й нікуди не надсилається. Раз на добу запитує у GitHub номер останньої версії (можна вимкнути).
 
-**Встановлення:** завантажте [Klira_Setup_2.13.1.exe](https://github.com/VizitSpace/klira/raw/main/downloads/Klira_Setup_2.13.1.exe), запустіть і дотримуйтесь підказок (права адміністратора не потрібні). Якщо SmartScreen попереджає про невідомого видавця, натисніть «Докладніше» → «Все одно виконати»: програма поки не має цифрового підпису. Перевірте файл за SHA-256 у `SHA256SUMS.txt`. Потрібна Windows 10 або 11, 64 біти. Інтерфейс налаштувань поки що російською.
+**Встановлення:** завантажте [Klira_Setup_2.14.0.exe](https://github.com/VizitSpace/klira/raw/main/downloads/Klira_Setup_2.14.0.exe), запустіть і дотримуйтесь підказок (права адміністратора не потрібні). Якщо SmartScreen попереджає про невідомого видавця, натисніть «Докладніше» → «Все одно виконати»: програма поки не має цифрового підпису. Перевірте файл за SHA-256 у `SHA256SUMS.txt`. Потрібна Windows 10 або 11, 64 біти. Інтерфейс налаштувань поки що російською.
 </details>
 
 ---
