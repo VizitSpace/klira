@@ -1,0 +1,15 @@
+{
+ "updated": "2026-12-09",
+ "url": "https://raw.githubusercontent.com/VizitSpace/klira/main/downloads/packs/",
+ "license": "CC BY-SA 4.0; sources: Taiga corpus (CC BY-SA 3.0), Tatoeba (CC BY 2.0 FR)",
+ "packs": [
+  {
+   "lang": "ru",
+   "version": "2026.12.09",
+   "file": "ru.txt.gz",
+   "size": 4283499,
+   "sha256": "2daacd082fd88b25689acdc47cd9e03b16a3388408060024e841d11061f81b14",
+   "phrases": 317308
+  }
+ ]
+}
