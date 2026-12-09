@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-09.2",
  "url": "https://raw.githubusercontent.com/VizitSpace/klira/main/downloads/packs/",
- "license": "CC BY-SA 4.0; sources: Taiga corpus (CC BY-SA 3.0), Tatoeba (CC BY 2.0 FR)",
+ "license": "CC BY-SA 4.0; sources: ru - Taiga corpus (CC BY-SA 3.0), Tatoeba (CC BY 2.0 FR); uk - UkrLM-social (CC BY 4.0), Ukrainian Wikipedia (CC BY-SA 4.0), Tatoeba; en - Stack Exchange (CC BY-SA 4.0), Tatoeba",
  "packs": [
   {
    "lang": "ru",
@@ -10,6 +10,22 @@
    "size": 4283499,
    "sha256": "2daacd082fd88b25689acdc47cd9e03b16a3388408060024e841d11061f81b14",
    "phrases": 317308
+  },
+  {
+   "lang": "uk",
+   "version": "2026.12.09",
+   "file": "uk.txt.gz",
+   "size": 5381832,
+   "sha256": "ef04e108e8797a1713d48a32f00f8c940c893498d4005b8af389d13f5ccc06f8",
+   "phrases": 392011
+  },
+  {
+   "lang": "en",
+   "version": "2026.12.09",
+   "file": "en.txt.gz",
+   "size": 7346109,
+   "sha256": "b36639af40d75971c5cedf5f15faf2c1df6c0086974359b7b110bbbd3bf06a78",
+   "phrases": 774726
   }
  ]
 }
