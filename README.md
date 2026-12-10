@@ -10,7 +10,7 @@
 
 А ещё: умные шаблоны, офлайн-переводчик, текст с экрана (OCR) и быстрое окно с шаблонами, историей буфера и переводом. Всё лишнее выключено по умолчанию, включаете только то, что нужно.
 
-[![Скачать установщик](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C_%D0%B4%D0%BB%D1%8F_Windows-3B6CF6?style=for-the-badge)](https://github.com/VizitSpace/klira/raw/main/downloads/Klira_Setup_2.17.1.exe) [![Telegram](https://img.shields.io/badge/Telegram-VizitSpace-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/VizitSpace)
+[![Скачать установщик](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C_%D0%B4%D0%BB%D1%8F_Windows-3B6CF6?style=for-the-badge)](https://github.com/VizitSpace/klira/raw/main/downloads/Klira_Setup_2.17.2.exe) [![Telegram](https://img.shields.io/badge/Telegram-VizitSpace-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/VizitSpace)
 
 [![Версия](https://img.shields.io/github/v/release/VizitSpace/klira?label=%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F&color=3B6CF6)](https://github.com/VizitSpace/klira/releases/latest)
 ![Windows 10 и 11](https://img.shields.io/badge/Windows-10%20%C2%B7%2011-0078D4)
@@ -154,7 +154,7 @@
 
 **Вариант 1. Установщик (рекомендуется)**
 
-1. Скачайте [**Klira_Setup_2.17.1.exe**](https://github.com/VizitSpace/klira/raw/main/downloads/Klira_Setup_2.17.1.exe). Это один файл, больше ничего не нужно. Он подходит для 64-разрядной и 32-разрядной Windows и для компьютеров на ARM (Snapdragon, Surface): подходящую версию установщик выберет сам.
+1. Скачайте [**Klira_Setup_2.17.2.exe**](https://github.com/VizitSpace/klira/raw/main/downloads/Klira_Setup_2.17.2.exe). Это один файл, больше ничего не нужно. Он подходит для 64-разрядной и 32-разрядной Windows и для компьютеров на ARM (Snapdragon, Surface): подходящую версию установщик выберет сам.
 2. Запустите его, выберите язык (русский, українська или English), примите лицензионное соглашение и нажимайте «Далее». Права администратора не нужны. Выбранный язык станет языком окон и меню Klira (потом его можно сменить в настройках).
 3. Значок Klira появится в трее у часов (если не видно, нажмите стрелку `^` рядом с треем). Синяя галочка значит, что работает.
 
@@ -164,9 +164,9 @@
 
 | Ваш компьютер | Архив |
 |---|---|
-| Обычная 64-разрядная Windows (почти все современные ПК) | [Klira_2.17.1_x64.zip](https://github.com/VizitSpace/klira/raw/main/downloads/Klira_2.17.1_x64.zip) |
-| Старая 32-разрядная Windows | [Klira_2.17.1_x86.zip](https://github.com/VizitSpace/klira/raw/main/downloads/Klira_2.17.1_x86.zip) |
-| Windows на ARM (Snapdragon, Surface Pro X / Pro 9 5G и т. п.) | [Klira_2.17.1_arm64.zip](https://github.com/VizitSpace/klira/raw/main/downloads/Klira_2.17.1_arm64.zip) |
+| Обычная 64-разрядная Windows (почти все современные ПК) | [Klira_2.17.2_x64.zip](https://github.com/VizitSpace/klira/raw/main/downloads/Klira_2.17.2_x64.zip) |
+| Старая 32-разрядная Windows | [Klira_2.17.2_x86.zip](https://github.com/VizitSpace/klira/raw/main/downloads/Klira_2.17.2_x86.zip) |
+| Windows на ARM (Snapdragon, Surface Pro X / Pro 9 5G и т. п.) | [Klira_2.17.2_arm64.zip](https://github.com/VizitSpace/klira/raw/main/downloads/Klira_2.17.2_arm64.zip) |
 
 Узнать свой тип: «Параметры Windows → Система → О системе → Тип системы».
 
@@ -260,7 +260,7 @@ Klira сама проверит раз в сутки и покажет увед�
 Копии Klira на других сайтах могут быть подделкой, скачивайте только отсюда. Контрольные суммы лежат в файле [SHA256SUMS.txt](https://github.com/VizitSpace/klira/raw/main/downloads/SHA256SUMS.txt). Откройте PowerShell в папке с файлом и выполните:
 
 ```powershell
-Get-FileHash .\Klira_Setup_2.17.1.exe -Algorithm SHA256
+Get-FileHash .\Klira_Setup_2.17.2.exe -Algorithm SHA256
 ```
 
 Результат должен совпасть с суммой из файла.
@@ -269,6 +269,15 @@ Get-FileHash .\Klira_Setup_2.17.1.exe -Algorithm SHA256
 
 <details>
 <summary><b>Показать историю версий</b></summary>
+
+**2.17.2:** исправления по полной проверке всех функций.
+- **Возврат раскладки (Alt+Pause) снова работает.** Klira печатала ответ, пока Alt ещё зажат, и программа принимала его за команды меню. Теперь перед печатью ответа на горячую клавишу Klira отпускает Ctrl, Alt и Win. Это касается и горячих клавиш, которые вы назначили сами с Ctrl или Alt.
+- **Слово, возвращённое клавишей отмены** (или добавленное кнопкой «+ в словарь»), больше не исправляется сразу же снова: раньше Klira узнавала о нём только после перезапуска.
+- **«English — только частые ошибки»** (teh → the, alot → a lot, recieve → receive) работают и без полной проверки английского, как и обещано (раньше не работали, если полная проверка выключена, а она выключена по умолчанию).
+- **Пробел перед знаком** убирается при наборе: «привет , мир» → «привет, мир» (раньше только в окне проверки).
+- **Две заглавные в начале слова**: «ПРивет» → «Привет», «THe» → «The», только для слов из словаря.
+- **Варианты для опечатки** точнее: «малако» → молоко / мало / далеко.
+- Окно «Проверить выделенное» исправляет «незнаю» → «не знаю»; быстрое окно показывает шаблоны с подставленной датой.
 
 **2.17.1:** подсказки в строку и «следующее слово чаще».
 - **Расположение вариантов** («Основное» → «Подсказки у курсора»): столбиком, как сейчас, или в строку, как в версиях до 2.15.1.
@@ -353,7 +362,7 @@ Get-FileHash .\Klira_Setup_2.17.1.exe -Algorithm SHA256
 
 **Klira** is a lightweight Windows tray app that fixes typos and wrong keyboard layout as you type, in Russian, Ukrainian and English. It works offline on your PC, with optional offline translation, smart templates, text recognition from the screen and a quick window (everything extra is off by default); typed text is never stored or sent anywhere. Once a day it asks GitHub for the latest version number (can be turned off).
 
-**Install:** download [Klira_Setup_2.17.1.exe](https://github.com/VizitSpace/klira/raw/main/downloads/Klira_Setup_2.17.1.exe), run it and follow the wizard (no admin rights needed). If Windows SmartScreen warns about an unknown publisher, click "More info" → "Run anyway": the app is not code-signed yet. Verify the file with the SHA-256 in `SHA256SUMS.txt`. Requires Windows 10 or 11, 64-bit. The settings interface is currently in Russian.
+**Install:** download [Klira_Setup_2.17.2.exe](https://github.com/VizitSpace/klira/raw/main/downloads/Klira_Setup_2.17.2.exe), run it and follow the wizard (no admin rights needed). If Windows SmartScreen warns about an unknown publisher, click "More info" → "Run anyway": the app is not code-signed yet. Verify the file with the SHA-256 in `SHA256SUMS.txt`. Requires Windows 10 or 11, 64-bit. The settings interface is currently in Russian.
 
 **Contact:** [Telegram group](https://t.me/VizitSpace) · [GitHub](https://github.com/VizitSpace/klira)
 </details>
@@ -363,7 +372,7 @@ Get-FileHash .\Klira_Setup_2.17.1.exe -Algorithm SHA256
 
 **Klira** — невелика програма для Windows у треї, яка виправляє помилки друку та неправильну розкладку під час набору: російська, українська та англійська. Працює офлайн на вашому комп'ютері; набраний текст ніде не зберігається й нікуди не надсилається. Раз на добу запитує у GitHub номер останньої версії (можна вимкнути).
 
-**Встановлення:** завантажте [Klira_Setup_2.17.1.exe](https://github.com/VizitSpace/klira/raw/main/downloads/Klira_Setup_2.17.1.exe), запустіть і дотримуйтесь підказок (права адміністратора не потрібні). Якщо SmartScreen попереджає про невідомого видавця, натисніть «Докладніше» → «Все одно виконати»: програма поки не має цифрового підпису. Перевірте файл за SHA-256 у `SHA256SUMS.txt`. Потрібна Windows 10 або 11, 64 біти. Інтерфейс налаштувань поки що російською.
+**Встановлення:** завантажте [Klira_Setup_2.17.2.exe](https://github.com/VizitSpace/klira/raw/main/downloads/Klira_Setup_2.17.2.exe), запустіть і дотримуйтесь підказок (права адміністратора не потрібні). Якщо SmartScreen попереджає про невідомого видавця, натисніть «Докладніше» → «Все одно виконати»: програма поки не має цифрового підпису. Перевірте файл за SHA-256 у `SHA256SUMS.txt`. Потрібна Windows 10 або 11, 64 біти. Інтерфейс налаштувань поки що російською.
 
 **Зв’язок:** [група в Telegram](https://t.me/VizitSpace) · [GitHub](https://github.com/VizitSpace/klira)
 </details>
