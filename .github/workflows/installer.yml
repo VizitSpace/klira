@@ -78,7 +78,7 @@ jobs:
         if: ${{ always() }}
         run: |
           git config user.name Klira
-          git config user.email noreply@users.noreply.github.com
+          git config user.email klira@vizitspace.com
           git add downloads/models.json
           if git diff --cached --quiet; then echo 'nothing changed'; exit 0; fi
           git commit -m 'Languages of the translator: models.json updated (built by GitHub Actions)'
@@ -113,7 +113,7 @@ jobs:
           find translator/engine -type f -exec ls -l {} \;
           sha256sum $(find translator/engine -type f)
           git config user.name Klira
-          git config user.email noreply@users.noreply.github.com
+          git config user.email klira@vizitspace.com
           git add translator/engine
           if git diff --cached --quiet; then echo 'nothing changed'; exit 0; fi
           git commit -m 'Translator engine files (Bergamot, MPL-2.0), downloaded by GitHub Actions'
