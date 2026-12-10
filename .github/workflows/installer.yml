@@ -124,7 +124,7 @@ jobs:
           exit 1
 
   attach:
-    # Прикрепляет к релизу установщик, архивы, контрольные суммы и latest.json из папки downloads/.
+    # Прикрепляет к релизу только установщик из папки downloads/ (latest.json и SHA256SUMS.txt остаются в downloads/: по ним Klira обновляется и проверяется файл).
     if: ${{ (github.event_name == 'release' && startsWith(github.event.release.tag_name, 'v')) || (github.event_name == 'workflow_dispatch' && inputs.task == 'attach') }}
     runs-on: ubuntu-latest
     steps:
@@ -143,5 +143,5 @@ jobs:
             exit 1
           fi
           (cd downloads && sha256sum -c SHA256SUMS.txt)
-          gh release upload "$tag" downloads/Klira_Setup_$ver.exe downloads/Klira_${ver}_x64.zip downloads/Klira_${ver}_x86.zip downloads/Klira_${ver}_arm64.zip downloads/SHA256SUMS.txt downloads/latest.json --clobber --repo "$GITHUB_REPOSITORY"
+          gh release upload "$tag" downloads/Klira_Setup_$ver.exe --clobber --repo "$GITHUB_REPOSITORY"
           gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name'
