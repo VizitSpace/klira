@@ -3,7 +3,9 @@ name: Maintenance
 # Служебные задачи репозитория:
 #   - раз в неделю проверяет, не вышли ли у Mozilla новые версии языков переводчика, и обновляет их
 #     в релизе translator-models и в downloads/models.json;
-#   - когда публикуется релиз vX.Y.Z, прикрепляет к нему файлы этой версии из папки downloads/.
+#   - когда публикуется релиз vX.Y.Z, прикрепляет к нему файлы этой версии из папки downloads/;
+#   - когда в downloads/latest.json появляется новая версия, сам создаёт релиз vX.Y.Z с описанием
+#     и установщиком (после команды владельца «выпускай» файлы кладутся сюда, остальное делает эта задача).
 # Сама программа и установщик здесь не собираются: в папку downloads/ кладутся уже готовые файлы.
 on:
   schedule:
@@ -11,16 +13,22 @@ on:
     - cron: '17 5 * * 1'
   release:
     types: [published]
+  push:
+    branches: [main]
+    paths: ['downloads/latest.json']
   workflow_dispatch:
     inputs:
       task:
-        description: 'attach = прикрепить файлы из downloads/ к релизу; models-list = прочитать список моделей Mozilla; models-publish = выложить/обновить языки переводчика; engine-fetch = скачать файлы движка перевода'
+        description: 'release = создать релиз версии из downloads/latest.json; attach = прикрепить файлы из downloads/ к релизу; models-list = прочитать список моделей Mozilla; models-publish = выложить/обновить языки переводчика; engine-fetch = скачать файлы движка перевода'
         default: 'attach'
       only:
         description: 'для models-publish: коды языков через запятую для пробного запуска (пусто = все)'
         default: ''
       tag:
         description: 'для attach: тег релиза, например v2.15.2 (пусто = версия из downloads/latest.json)'
+        default: ''
+      dry:
+        description: 'для release: yes = только показать описание, релиз не создавать'
         default: ''
 
 permissions:
@@ -145,3 +153,51 @@ jobs:
           (cd downloads && sha256sum -c SHA256SUMS.txt)
           gh release upload "$tag" downloads/Klira_Setup_$ver.exe --clobber --repo "$GITHUB_REPOSITORY"
           gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name'
+
+  release:
+    # Новая версия в downloads/latest.json: релиз vX.Y.Z создаётся сам, с описанием и установщиком.
+    # Описание: .github/release-body.md, если его первая строка называет эту версию; иначе
+    # собирается из заметок latest.json (русский, українська, English).
+    # Релиз, созданный этой задачей, не запускает задачу attach (так устроен GitHub), поэтому
+    # установщик прикрепляется здесь же.
+    if: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.task == 'release') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create the release of the new version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY: ${{ inputs.dry }}
+        run: |
+          set -e
+          ver=$(jq -r .version downloads/latest.json)
+          tag="v$ver"
+          case "$ver" in
+            ""|null|*-*) echo "Версия «$ver» не выпускается (пусто или пробная сборка)."; exit 0 ;;
+          esac
+          exe="downloads/Klira_Setup_$ver.exe"
+          test -f "$exe" || { echo "Нет файла $exe"; exit 1; }
+          (cd downloads && sha256sum -c SHA256SUMS.txt)
+          # the description
+          if [ -f .github/release-body.md ] && head -n 1 .github/release-body.md | grep -qF "$ver"; then
+            cp .github/release-body.md body.md
+          else
+            jq -r --arg v "$ver" '
+              (.notes // []) | map(select(.v == $v)) | .[0] // {} |
+              "## Что нового в Klira \($v)\n\n" + ((.ru // []) | map("- " + .) | join("\n")) +
+              "\n\n<details><summary>Українська</summary>\n\n" + ((.uk // []) | map("- " + .) | join("\n")) + "\n</details>" +
+              "\n\n<details><summary>English</summary>\n\n" + ((.en // []) | map("- " + .) | join("\n")) + "\n</details>"
+            ' downloads/latest.json > body.md
+            printf '\n\n### Установка\nСкачайте **Klira_Setup_%s.exe** ниже и запустите. Если Klira уже стоит, она предложит обновиться сама — настройки сохранятся.\n\nВопросы и идеи — в нашей группе: https://t.me/VizitSpace\n' "$ver" >> body.md
+          fi
+          echo "----- описание -----"; cat body.md; echo "--------------------"
+          if [ "$DRY" = "yes" ]; then echo "Пробный запуск: релиз не создаётся."; exit 0; fi
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Релиз $tag уже есть."
+            if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' | grep -qx "Klira_Setup_$ver.exe"; then
+              gh release upload "$tag" "$exe" --clobber --repo "$GITHUB_REPOSITORY"
+            fi
+          else
+            gh release create "$tag" "$exe" --repo "$GITHUB_REPOSITORY" --target main --title "Klira $ver" --notes-file body.md --latest
+          fi
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json name,assets -q '.name + ": " + ([.assets[].name] | join(", "))'
