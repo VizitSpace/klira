@@ -1,1 +1,1 @@
-2d0709b24a91f9defb6e5bc0344fc6d0589727da487e3a9e2a91c50590f953c1  Klira_Setup_2.22.0.exe
+b14a191a52d4580b8894aadba2acbaf4a76630dba80d7db4aad1fd4690199ccd  Klira_Setup_2.22.1.exe
